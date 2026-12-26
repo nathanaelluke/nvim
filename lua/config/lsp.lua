@@ -1,5 +1,5 @@
 vim.lsp.config("clangd", {
-    filetypes = { "c", "cpp", "h", "hpp" },
+    filetypes = { "c", "cpp" },
     root_markers = {
         { ".clangd", "compile_commands.json", "compile_flags.txt" },
         ".git",
@@ -31,12 +31,7 @@ vim.lsp.config("lua_ls", {
     },
 })
 
-vim.api.nvim_create_autocmd("VimEnter", {
-    callback = function()
-        vim.lsp.enable("clangd")
-        vim.lsp.enable("lua_ls")
-    end,
-})
+vim.lsp.enable({ "clangd", "lua_ls" })
 
 vim.diagnostic.config({
     signs = false,

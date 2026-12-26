@@ -22,19 +22,15 @@ vim.g.loaded_netrwPlugin = 1
 vim.opt.undofile = true
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
 vim.opt.swapfile = false
-vim.opt.backup = false
 
-vim.opt.wrap = true
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 4
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.smartindent = true
-vim.opt.autoindent = true
 vim.opt.breakindent = true
 
 vim.opt.hlsearch = false
-vim.opt.incsearch = true
 
 vim.opt.signcolumn = "yes"
 vim.opt.scrolloff = 8

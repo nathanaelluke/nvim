@@ -62,8 +62,13 @@ return {
     },
 
     config = function(_, opts)
-        vim.opt_local.conceallevel = 2
-        vim.opt_local.concealcursor = "nc"
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = "markdown",
+            callback = function()
+                vim.opt_local.conceallevel = 2
+                vim.opt_local.concealcursor = "nc"
+            end,
+        })
 
         local latex = require("render_latex")
 
@@ -90,7 +95,10 @@ return {
 
         latex.setup(opts)
 
-        vim.api.nvim_clear_autocmds({ group = "render-latex", event = "FocusLost" })
+        vim.api.nvim_clear_autocmds({
+            group = "render-latex",
+            event = "FocusLost",
+        })
 
         local renderer = require("render_latex.renderer")
         local sources = require("render_latex.sources")

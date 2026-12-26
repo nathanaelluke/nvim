@@ -5,6 +5,8 @@ return {
         "ribru17/blink-cmp-spell",
     },
 
+    event = { "InsertEnter", "CmdlineEnter" },
+    ft = { "c", "cpp", "lua" },
     version = "1.*",
     opts = {
         keymap = {
@@ -33,7 +35,8 @@ return {
             },
         },
 
-        fuzzy = { implementation = "prefer_rust_with_warning" },
+        fuzzy = {
+            implementation = "prefer_rust_with_warning",
+        },
     },
-    opts_extend = { "sources.default" },
 }

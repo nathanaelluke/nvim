@@ -119,15 +119,4 @@ function M.sync()
     return ok
 end
 
-function M.setup()
-    vim.api.nvim_create_autocmd("ColorScheme", {
-        group = vim.api.nvim_create_augroup("YaziThemeSync", { clear = true }),
-        desc = "Match Yazi to the active Neovim palette",
-        callback = function()
-            vim.schedule(M.sync)
-        end,
-    })
-    vim.schedule(M.sync)
-end
-
 return M

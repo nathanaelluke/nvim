@@ -1,5 +1,7 @@
 return {
     "goolord/alpha-nvim",
+    lazy = vim.fn.argc() > 0,
+    cmd = { "Alpha", "AlphaRedraw", "AlphaRemap" },
     dependencies = {
         "echasnovski/mini.icons",
     },
@@ -7,58 +9,30 @@ return {
     config = function()
         local alpha = require("alpha")
         local dashboard = require("alpha.themes.dashboard")
-        local vault_root = vim.fs.normalize("/home/nathanael/github/vault")
-        local home_note = vault_root .. "/home.md"
-        local notes_dir = vault_root .. "/notes"
+        dashboard.section.header.val = {
+            [[     _____                           ]],
+            [[    |A .  | _____                    ]],
+            [[    | /.\ ||A ^  | _____             ]],
+            [[    |(_._)|| / \ ||A _  | _____      ]],
+            [[    |  |  || \ / || ( ) ||A_ _ |     ]],
+            [[    |____V||  .  ||(_'_)||( v )|     ]],
+            [[           |____V||  |  || \ / |     ]],
+            [[                  |____V||  .  |     ]],
+            [[                         |____V|     ]],
+            [[                                     ]],
+        }
 
-        local function set_header(lines)
-            dashboard.section.header.val = lines
+        dashboard.section.buttons.val = {
+            dashboard.button("SPC e", "  > yazi"),
+            dashboard.button("SPC f f", "  > find file"),
+            dashboard.button("SPC f w", "  > find text"),
+            dashboard.button("ZZ", "  > quit", ":q<CR>"),
+        }
+
+        dashboard.opts.opts.setup = function()
+            vim.opt_local.fillchars:append({ eob = " " })
+            vim.w.oil_alpha_origin = vim.api.nvim_get_current_buf()
         end
-
-        local function set_buttons(buttons)
-            dashboard.section.buttons.val = buttons
-        end
-
-        local function make_default_dashboard()
-            set_header({
-                [[     _____                           ]],
-                [[    |A .  | _____                    ]],
-                [[    | /.\ ||A ^  | _____             ]],
-                [[    |(_._)|| / \ ||A _  | _____      ]],
-                [[    |  |  || \ / || ( ) ||A_ _ |     ]],
-                [[    |____V||  .  ||(_'_)||( v )|     ]],
-                [[           |____V||  |  || \ / |     ]],
-                [[                  |____V||  .  |     ]],
-                [[                         |____V|     ]],
-                [[                                     ]],
-            })
-
-            set_buttons({
-                dashboard.button("<leader>y", "  > yazi", ":Yazi<CR>"),
-                dashboard.button(
-                    "<leader>ff",
-                    "  > find file",
-                    ":Telescope find_files<CR>"
-                ),
-                dashboard.button(
-                    "<leader>fw",
-                    "  > find text",
-                    ":Telescope live_grep<CR>"
-                ),
-                dashboard.button("ZZ", "  > quit", ":q<CR>"),
-            })
-        end
-
-        vim.api.nvim_create_autocmd("FileType", {
-            pattern = "alpha",
-            callback = function()
-                -- Keep Alpha's default wipe behavior so its resize handler is removed.
-                vim.opt_local.fillchars:append({ eob = " " })
-            end,
-        })
-
-        make_default_dashboard()
-
         alpha.setup(dashboard.opts)
     end,
 }

@@ -14,38 +14,16 @@ end
 
 return {
     "stevearc/oil.nvim",
-    commit = "b73018b75affd13fa38e2fc94ef753b465f770d7",
+    commit = "4111fbea7a68b1f64527f3e531f78be895b286ee",
     lazy = false,
     opts = {
         columns = {},
         keymaps = {
-            ["q"] = {
-                callback = close_oil,
-                desc = "Close oil and restore original buffer",
-            },
-            ["<C-c>"] = {
-                callback = close_oil,
-                desc = "Close oil and restore original buffer",
-            },
+            ["q"] = { callback = close_oil, desc = "Close Oil" },
+            ["<C-c>"] = { callback = close_oil, desc = "Close Oil" },
         },
         confirmation = {
             border = "single",
         },
     },
-    config = function(_, opts)
-        require("oil").setup(opts)
-        vim.api.nvim_create_autocmd("BufLeave", {
-            group = vim.api.nvim_create_augroup(
-                "OilAlphaReturn",
-                { clear = true }
-            ),
-            desc = "Remember the dashboard so Oil can recreate it on close",
-            callback = function(event)
-                if vim.bo[event.buf].filetype == "alpha" then
-                    -- Let Alpha wipe its buffer and remove its window callbacks.
-                    vim.w.oil_alpha_origin = event.buf
-                end
-            end,
-        })
-    end,
 }

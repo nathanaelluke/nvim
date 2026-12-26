@@ -1,120 +1,20 @@
-local function setup_directory_startup()
-    vim.api.nvim_create_autocmd("VimEnter", {
-        callback = function()
-            local arg = vim.fn.argv(0)
-            if arg ~= "" and vim.fn.isdirectory(arg) == 1 then
-                require("telescope.builtin").find_files({ cwd = arg })
-            end
-        end,
-    })
-end
-
-local function setup_theme_picker_command()
-    local theme_file = vim.fn.stdpath("data") .. "/current_theme.txt"
-
-    vim.api.nvim_create_user_command("TelescopeThemePicker", function()
-        local actions = require("telescope.actions")
-        local action_state = require("telescope.actions.state")
-        local conf = require("telescope.config").values
-        local before_theme = vim.g.colors_name or "default"
-        local before_background = vim.o.background
-        local selected = false
-        local variants = require("config.theme_variants")
-        local active_background = variants.background()
-        local themes = variants.list()
-        local default_selection_index = 1
-
-        for index, theme in ipairs(themes) do
-            if
-                theme.name == before_theme
-                and theme.background == active_background
-            then
-                default_selection_index = index
-                break
-            end
-        end
-
-        local function apply_theme(theme)
-            vim.g.colors_name = nil
-            vim.o.background = theme.background
-            local ok, err = pcall(vim.cmd.colorscheme, theme.name)
-            if not ok then
-                vim.notify(err, vim.log.levels.ERROR)
-            end
-            return ok
-        end
-
-        local picker = require("telescope.pickers").new({}, {
-            prompt_title = "Change Colorscheme",
-            layout_config = { height = 0.3 },
-            finder = require("telescope.finders").new_table({
-                results = themes,
-                entry_maker = function(theme)
-                    local label = theme.name .. " (" .. theme.background .. ")"
-                    return { value = theme, display = label, ordinal = label }
-                end,
-            }),
-            sorter = conf.generic_sorter({}),
-            default_selection_index = default_selection_index,
-            previewer = false,
-            attach_mappings = function(prompt_bufnr)
-                actions.select_default:replace(function()
-                    local selection = action_state.get_selected_entry()
-                    if not selection or not apply_theme(selection.value) then
-                        return
-                    end
-
-                    selected = true
-                    actions.close(prompt_bufnr)
-                    local theme = selection.value
-                    local f, err = io.open(theme_file, "w")
-                    if f then
-                        f:write(theme.name .. "\n" .. vim.o.background .. "\n")
-                        f:close()
-                        vim.notify(
-                            "Default theme updated to: " .. selection.display,
-                            vim.log.levels.INFO
-                        )
-                    else
-                        vim.notify(
-                            "Could not save theme: " .. err,
-                            vim.log.levels.ERROR
-                        )
-                    end
-                end)
-                return true
-            end,
-        })
-
-        local close_windows = picker.close_windows
-        picker.close_windows = function(status)
-            close_windows(status)
-            if not selected then
-                apply_theme({
-                    name = before_theme,
-                    background = before_background,
-                })
-            end
-        end
-
-        local set_selection = picker.set_selection
-        picker.set_selection = function(self, row)
-            set_selection(self, row)
-            local selection = self:get_selection()
-            if selection then
-                apply_theme(selection.value)
-            end
-        end
-
-        picker:find()
-    end, {})
-end
-
 return {
     "nvim-telescope/telescope.nvim",
+    cmd = { "Telescope", "TelescopeThemePicker" },
+    dependencies = { "nvim-lua/plenary.nvim" },
+    init = function()
+        local dir = vim.fn.argv(0)
+        if vim.fn.argc() == 1 and vim.fn.isdirectory(dir) == 1 then
+            dir = vim.fn.fnamemodify(dir, ":p")
+            vim.api.nvim_create_autocmd("VimEnter", {
+                once = true,
+                callback = vim.schedule_wrap(function()
+                    require("telescope.builtin").find_files({ cwd = dir })
+                end),
+            })
+        end
+    end,
     config = function()
-        local actions = require("telescope.actions")
-
         require("telescope").setup({
             defaults = {
                 borderchars = {
@@ -128,33 +28,24 @@ return {
                     "└",
                 },
                 layout_strategy = "vertical",
-                previewer = true,
                 layout_config = {
                     width = 82,
                     height = 0.85,
                     preview_cutoff = 0,
                 },
-                mappings = {
-                    n = {
-                        q = actions.close,
-                    },
-                },
+                mappings = { n = { q = "close" } },
             },
             pickers = {
                 buffers = {
                     show_all_buffers = true,
                     sort_last_used = true,
-                    previewer = true,
-                    mappings = {
-                        i = {
-                            ["<c-d>"] = "delete_buffer",
-                        },
-                    },
+                    mappings = { i = { ["<c-d>"] = "delete_buffer" } },
                 },
             },
         })
 
-        setup_directory_startup()
-        setup_theme_picker_command()
+        vim.api.nvim_create_user_command("TelescopeThemePicker", function()
+            require("config.theme").pick()
+        end, {})
     end,
 }

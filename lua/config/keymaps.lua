@@ -1,64 +1,66 @@
 local map = vim.keymap.set
 
-map("v", "J", ":m '>+1<CR>gv=gv")
-map("v", "K", ":m '<-2<CR>gv=gv")
-map("v", ">", ">gv")
-map("v", "<", "<gv")
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+map("x", ">", ">gv", { desc = "Indent selection" })
+map("x", "<", "<gv", { desc = "Unindent selection" })
 
-map({ "n", "v" }, "<leader>y", [["+y"]])
-map("n", "<leader>Y", [["+Y"]])
+map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
+map("n", "<leader>Y", '"+yy', { desc = "Yank line to clipboard" })
 
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
+map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
 
 map("n", "<leader>d", function()
     vim.diagnostic.open_float(nil, { focus = false })
-end)
-map({ "n", "v" }, "<leader>ca", function()
+end, { desc = "Show diagnostics" })
+map({ "n", "x" }, "<leader>ca", function()
     if #vim.lsp.get_clients({ bufnr = 0 }) == 0 then
-        vim.notify("No language server attached to this buffer", vim.log.levels.WARN)
+        vim.notify(
+            "No language server attached to this buffer",
+            vim.log.levels.WARN
+        )
         return
     end
     require("actions-preview").code_actions()
 end, { desc = "Code actions" })
-map("n", "gd", vim.lsp.buf.definition)
-map("n", "gD", vim.lsp.buf.declaration)
-map("n", "gr", function()
-    require("telescope.builtin").lsp_references()
-end)
+map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 
-map("n", "<leader>o", "<CMD>Oil<CR>")
-map("n", "<leader>y", "<CMD>Yazi<CR>")
+map("n", "<leader>o", "<Cmd>Oil<CR>", { desc = "Open Oil" })
+map("n", "<leader>e", "<Cmd>Yazi<CR>", { desc = "Open Yazi" })
 
-map("n", "<leader>ff", require("telescope.builtin").find_files)
-map("n", "<leader>fw", require("telescope.builtin").live_grep)
-map("n", "<leader>fr", require("telescope.builtin").oldfiles)
-map("n", "<leader>fb", require("telescope.builtin").buffers)
-map("n", "<leader>fh", require("telescope.builtin").help_tags)
-map("n", "<leader>tw", "<CMD>TelescopeThemePicker<CR>")
+local function telescope(key, picker, desc)
+    map("n", key, "<Cmd>Telescope " .. picker .. "<CR>", { desc = desc })
+end
 
-map("n", "L", "<CMD>tabn<CR>")
-map("n", "H", "<CMD>tabp<CR>")
-map("n", "<leader>1", "1gt")
-map("n", "<leader>2", "2gt")
-map("n", "<leader>3", "3gt")
-map("n", "<leader>4", "4gt")
-map("n", "<leader>n", "<CMD>tabnew<CR>")
-map("n", "<leader>D", "<CMD>tab split<CR>")
+telescope("grr", "lsp_references", "Find references")
+telescope("<leader>ff", "find_files", "Find files")
+telescope("<leader>fw", "live_grep", "Find text")
+telescope("<leader>fr", "oldfiles", "Recent files")
+telescope("<leader>fb", "buffers", "Find buffers")
+telescope("<leader>fh", "help_tags", "Search help")
+map(
+    "n",
+    "<leader>tw",
+    "<Cmd>TelescopeThemePicker<CR>",
+    { desc = "Choose theme" }
+)
 
-map("n", "<leader>gg", "<CMD>Neogit<CR>")
+map("n", "L", "<Cmd>tabnext<CR>", { desc = "Next tab" })
+map("n", "H", "<Cmd>tabprevious<CR>", { desc = "Previous tab" })
+for i = 1, 4 do
+    map("n", "<leader>" .. i, i .. "gt", { desc = "Go to tab " .. i })
+end
+map("n", "<leader>n", "<Cmd>tabnew<CR>", { desc = "New tab" })
+map("n", "<leader>D", "<Cmd>tab split<CR>", { desc = "Open buffer in new tab" })
+
+map("n", "<leader>gg", "<Cmd>Neogit<CR>", { desc = "Open Neogit" })
 map("n", "]g", function()
-    require("gitsigns").next_hunk()
-end)
+    require("gitsigns").nav_hunk("next")
+end, { desc = "Next Git hunk" })
 map("n", "[g", function()
-    require("gitsigns").prev_hunk()
-end)
-
-map("n", "<leader>cf", function()
-    vim.cmd("write")
-    local file = vim.fn.shellescape(vim.fn.expand("%:p"))
-    vim.fn.system("clang-format -i " .. file)
-    vim.cmd("checktime")
-end)
+    require("gitsigns").nav_hunk("prev")
+end, { desc = "Previous Git hunk" })
 
 vim.keymap.del("n", "<C-l>")
