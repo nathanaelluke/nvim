@@ -35,14 +35,14 @@ Default theme is `gyokuro` (from `neomodern.nvim`), and the active theme/backgro
 
 ## startup & file navigation
 * Opening Neovim with a single directory argument (e.g. `nvim .`) opens Telescope `find_files` in that directory over Oil (`netrw` is disabled); closing the picker returns to Oil.
-* `<leader>e` — open `yazi.nvim`
+* `<leader>y` (normal) — open `yazi.nvim`
 * `<leader>o` — open `oil.nvim`
 
 ## keymaps
 Leader is `<Space>` and localleader is `\`.
 
 ### general
-* `<leader>y` (normal, visual) — yank to system clipboard (`"+y`)
+* `<leader>y` (visual) — yank to system clipboard (`"+y`)
 * `<leader>Y` (normal) — yank line to system clipboard (`"+yy`)
 * `J` / `K` (visual) — move selected lines down / up
 * `<` / `>` (visual) — indent while keeping selection

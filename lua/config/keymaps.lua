@@ -5,7 +5,7 @@ map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 map("x", ">", ">gv", { desc = "Indent selection" })
 map("x", "<", "<gv", { desc = "Unindent selection" })
 
-map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
+map("x", "<leader>y", '"+y', { desc = "Yank to clipboard" })
 map("n", "<leader>Y", '"+yy', { desc = "Yank line to clipboard" })
 
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
@@ -28,7 +28,7 @@ map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 
 map("n", "<leader>o", "<Cmd>Oil<CR>", { desc = "Open Oil" })
-map("n", "<leader>e", "<Cmd>Yazi<CR>", { desc = "Open Yazi" })
+map("n", "<leader>y", "<Cmd>Yazi<CR>", { desc = "Open Yazi" })
 
 local function telescope(key, picker, desc)
     map("n", key, "<Cmd>Telescope " .. picker .. "<CR>", { desc = desc })

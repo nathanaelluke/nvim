@@ -23,7 +23,7 @@ return {
         }
 
         dashboard.section.buttons.val = {
-            dashboard.button("SPC e", "  > yazi"),
+            dashboard.button("SPC y", "  > yazi"),
             dashboard.button("SPC f f", "  > find file"),
             dashboard.button("SPC f w", "  > find text"),
             dashboard.button("ZZ", "  > quit", ":q<CR>"),
