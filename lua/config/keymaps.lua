@@ -6,7 +6,6 @@ map("x", ">", ">gv", { desc = "Indent selection" })
 map("x", "<", "<gv", { desc = "Unindent selection" })
 
 map("x", "<leader>y", '"+y', { desc = "Yank to clipboard" })
-map("n", "<leader>Y", '"+yy', { desc = "Yank line to clipboard" })
 
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center" })

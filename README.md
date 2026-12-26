@@ -43,7 +43,6 @@ Leader is `<Space>` and localleader is `\`.
 
 ### general
 * `<leader>y` (visual) — yank to system clipboard (`"+y`)
-* `<leader>Y` (normal) — yank line to system clipboard (`"+yy`)
 * `J` / `K` (visual) — move selected lines down / up
 * `<` / `>` (visual) — indent while keeping selection
 * `<C-d>` / `<C-u>` — half-page scroll centered
