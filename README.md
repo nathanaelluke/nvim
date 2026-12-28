@@ -15,6 +15,10 @@ neovim configuration built with `lazy.nvim`.
 * neogit
 * nvim-autopairs
 * nvim-colorizer.lua
+* nvim-dap
+* nvim-dap-ui
+* nvim-dap-virtual-text
+* nvim-nio
 * nvim-treesitter
 * nvim-web-devicons
 * oil.nvim
